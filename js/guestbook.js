@@ -20,6 +20,7 @@ let filteredMessages = [];
 let isDescending = true;
 let initialLoaded = false;
 let isAnimating = false;
+let unsubscribeDb = null;
 
 // 取得 DOM 元素
 function getElements() {
@@ -36,15 +37,34 @@ function getElements() {
     };
 }
 
-export function initGuestbook(mode = 'full') {
+export function initGuestbook(mode = 'full', dbPath = 'guestbook') {
     const el = getElements();
-    
-    // 監聽 Firebase 數據
-    onValue(ref(db, 'guestbook'), (snapshot) => {
+
+    // 若之前已有監聽其他路徑，先解除監聽並重設狀態
+    if (unsubscribeDb) {
+        unsubscribeDb();
+        unsubscribeDb = null;
+    }
+    rawMessages = [];
+    filteredMessages = [];
+    initialLoaded = false;
+
+    // 監聽指定路徑的 Firebase 數據 ('guestbook' 或 'debut_one_year_comment')
+    unsubscribeDb = onValue(ref(db, dbPath), (snapshot) => {
         const data = snapshot.val();
-        if (!data) return;
+        if (!data) {
+            rawMessages = [];
+            if (mode === 'full' && el.container) {
+                el.container.innerHTML = '<p>目前沒有留言...</p>';
+                if (el.paginationBox) el.paginationBox.innerHTML = '';
+            } else if (mode === 'random' && el.randomContainer) {
+                el.randomContainer.innerHTML = '<p>目前沒有留言...</p>';
+            }
+            return;
+        }
+
         rawMessages = (data.message ? [data] : Object.values(data)).filter(m => m && m.message);
-        
+
         if (mode === 'full' && el.container) {
             applyFilters();
         } else if (mode === 'random' && !initialLoaded) {
