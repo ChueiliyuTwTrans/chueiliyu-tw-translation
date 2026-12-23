@@ -750,6 +750,7 @@ body.theme-dark .sns-divider { color: rgba(255, 255, 255, 0.1); }
             <h3>選擇播出月份</h3>
             <div class="month-grid">
                 <button class="time-btn active" data-time="all" onclick="selectMonth('all')">全部時間</button>
+                <button class="time-btn" data-time="2026-04" onclick="selectMonth('2026-12')">2026 12月</button>
                 <button class="time-btn" data-time="2026-04" onclick="selectMonth('2026-04')">2026 04月</button>
                 <button class="time-btn" data-time="2026-03" onclick="selectMonth('2026-03')">2026 03月</button>
                 <button class="time-btn" data-time="2026-02" onclick="selectMonth('2026-02')">2026 02月</button>
@@ -780,8 +781,8 @@ body.theme-dark .sns-divider { color: rgba(255, 255, 255, 0.1); }
 </header>
 
 <div class="news-board">
-    <a href="https://chueiliyutwtrans.github.io/chueiliyu-tw-translation/Radio/mbc_chinchinbang/20260304/" class="news-item">
-        <span class="news-tag tag-new">更新</span> 10/7 [電台]0304 親密朋友廣播部 已完成
+    <a href="https://chueiliyutwtrans.github.io/chueiliyu-tw-translation/Live/20261203_Debut_1st_Anniversary_LIVE/" class="news-item">
+        <span class="news-tag tag-new">更新</span> 12/23 [直播]立于出道一周年直播 已完成
     </a>
     
     <a href="https://chueiliyutwtrans.github.io/chueiliyu-tw-translation/Guestbook/" class="news-item">
@@ -1105,8 +1106,22 @@ const videoData = [
         img: 'images/20260324MIIM.webp',
         desc: '完整直播｜中文翻譯',
         credit: '翻譯：西卡<br>字幕製作：西卡',
-        isNew: true,
+        isNew: false,
         cast: ['玗進']
+    },
+    {
+        id: 'l10',
+        dbId: 'MORd1_70dO8',
+        category: 'live',
+        date: '2026-12-03',
+        updatedAt: '2026-12-23',
+        title: '❤️🎂 Debut 1st Anniversary LIVE 🎂❤️',
+        link: 'https://chueiliyutwtrans.github.io/chueiliyu-tw-translation/Live/20261203_Debut_1st_Anniversary_LIVE/',
+        img: 'images/20261203_Debut_1st_Anniversary_LIVE.webp',
+        desc: '完整直播｜中文翻譯',
+        credit: '翻譯：西卡<br>字幕製作：西卡<br>校對：Lepus',
+        isNew: true,
+        cast: []
     },
     
     // --- PROGRAM --- 
